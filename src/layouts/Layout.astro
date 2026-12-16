@@ -32,9 +32,6 @@ const {
     </script>
   </head>
   <body>
-    <div class="corner-shade" aria-hidden="true"></div>
-    <div class="edge edge-left" aria-hidden="true"></div>
-    <div class="edge edge-right" aria-hidden="true"></div>
     <slot />
   </body>
 </html>
@@ -125,39 +122,6 @@ const {
     height: 140vh;
     transform: skewX(var(--skew));
     background: linear-gradient(180deg, rgba(13, 61, 117, 0.32), rgba(9, 38, 75, 0) 70%);
-    pointer-events: none;
-  }
-
-  /* slanted edge accents framing the viewport */
-  .edge {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    z-index: 9999;
-    width: 2px;
-    background: var(--cyan);
-    opacity: 0.6;
-    pointer-events: none;
-    transform: skewX(-6deg);
-  }
-
-  .edge-left {
-    left: 0;
-  }
-
-  .edge-right {
-    right: 0;
-  }
-
-  .corner-shade {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 9998;
-    width: clamp(110px, 18vh, 160px);
-    height: clamp(110px, 18vh, 160px);
-    background: rgba(0, 0, 0, 0.55);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
     pointer-events: none;
   }
 
