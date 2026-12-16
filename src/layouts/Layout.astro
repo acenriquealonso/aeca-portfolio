@@ -32,6 +32,7 @@ const {
     </script>
   </head>
   <body>
+    <div class="corner-shade" aria-hidden="true"></div>
     <div class="edge edge-left" aria-hidden="true"></div>
     <div class="edge edge-right" aria-hidden="true"></div>
     <slot />
@@ -130,28 +131,34 @@ const {
   /* slanted edge accents framing the viewport */
   .edge {
     position: fixed;
+    top: 0;
+    bottom: 0;
     z-index: 9999;
+    width: 2px;
+    background: var(--cyan);
+    opacity: 0.6;
     pointer-events: none;
+    transform: skewX(-6deg);
   }
 
   .edge-left {
+    left: 0;
+  }
+
+  .edge-right {
+    right: 0;
+  }
+
+  .corner-shade {
+    position: fixed;
     top: 0;
     left: 0;
+    z-index: 9998;
     width: clamp(110px, 18vh, 160px);
     height: clamp(110px, 18vh, 160px);
     background: rgba(0, 0, 0, 0.55);
     clip-path: polygon(0 0, 100% 0, 0 100%);
-  }
-
-  .edge-right {
-    top: clamp(88px, 11vh, 120px);
-    right: 0;
-    bottom: clamp(72px, 9vh, 96px);
-    width: 2px;
-    background: var(--cyan);
-    opacity: 0.7;
-    transform-origin: top right;
-    transform: rotate(2.5deg);
+    pointer-events: none;
   }
 
   ::selection {
