@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#030B19" />
+  <path d="M0 0h64v44L44 64H0z" fill="#09264B" />
+  <path d="M0 0h64v6H6v58H0z" fill="#37D9F2" />
+  <text x="33" y="42" font-family="Impact, 'Arial Black', sans-serif" font-size="27" fill="#F1F5FA" text-anchor="middle" letter-spacing="1">EC</text>
+</svg>

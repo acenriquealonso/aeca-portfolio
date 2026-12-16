@@ -1,0 +1,814 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+
+const bring = [
+  {
+    name: 'Outside-the-box mindset',
+    text: 'I like to look at a problem from the side before attacking it head on. In a 36-hour hackathon I helped analyse the challenge and design the presentation, and our team finished second. Fresh angles win when time is short.',
+  },
+  {
+    name: 'Big-picture thinker',
+    text: "I don't just see the function I'm writing, I see who will use it and why. Photography taught me to step back and frame the whole scene before worrying about the details, and I apply the same habit to software.",
+  },
+  {
+    name: 'Team player with a human touch',
+    text: 'Good projects are built by people who trust each other. I share what I know, ask for help without ego, and make sure nobody on the team feels lost.',
+  },
+  {
+    name: 'Strong communicator',
+    text: "I can explain technical things without making them complicated. After a summer serving customers face to face and a placement supporting colleagues in Italian, I'm used to adapting how I speak to whoever is in front of me.",
+  },
+  {
+    name: 'Collaborative by nature',
+    text: 'Hackathons, database projects with a teammate, group work at school: I genuinely prefer solving things together. Two minds usually beat one, and the team gets there faster and with more fun.',
+  },
+  {
+    name: 'Easygoing and approachable',
+    text: 'No big egos here. If you have a question, an idea or feedback, you can bring it to me. I take feedback as fuel, not criticism.',
+  },
+  {
+    name: 'Great listener, even better problem solver',
+    text: 'I listen first, then build. Understanding the real problem is half the solution, and I enjoy the other half too: strategy and puzzle games trained me to plan, test, fail and retry until it works.',
+  },
+  {
+    name: 'Curious by nature',
+    text: 'I learn by doing and I never stop. I took classes on robotics, cybersecurity, virtual reality and Python during my Erasmus+, and I spent my November at DevFest Santiago 2026 listening to talks on AI, web development, Google Cloud and UX/UI.',
+  },
+  {
+    name: 'Energetic and outgoing',
+    text: "I'm the person who joins the conversation, goes to the event and says yes to the challenge. New city, new language, new team? Bring it on.",
+  },
+  {
+    name: 'Brings good vibes to the team',
+    text: "A positive attitude doesn't fix bugs, but it makes the Monday after a failed deploy a lot easier. I like to keep the mood light and the work serious.",
+  },
+];
+
+const tech = [
+  ['Languages', 'Java · JavaScript · Python · HTML · CSS · XML'],
+  ['Frameworks and libraries', 'Spring Boot · JavaFX'],
+  ['Databases', 'PostgreSQL · MongoDB'],
+  ['Tools', 'Git/GitHub · Docker · Maven · Microsoft Office'],
+];
+
+const people = [
+  'Communication',
+  'Teamwork',
+  'Problem-solving',
+  'Adaptability',
+  'Creative and design thinking',
+  'Self-learning',
+  'Organisation',
+];
+
+const projects = [
+  {
+    title: 'Kniffel: Dice Game',
+    meta: 'Solo project · Java 21 · Feb–Jun 2026',
+    kind: 'Personal',
+    hook: 'A full multiplayer dice game built from scratch, by one developer, in four languages.',
+    body: 'A desktop version of the classic Kniffel game, with both a console and a JavaFX interface. It includes full scoring rules, 2 to 6 players, save/load, a top-10 ranking and LAN multiplayer.',
+    did: [
+      'Designed the MVC architecture and the domain model',
+      'Built the scoring logic and both user interfaces',
+      'Implemented a DAO persistence layer with PostgreSQL and MongoDB',
+      'Added internationalisation (ES / EN / DE / GL)',
+      'Developed client-server multiplayer with KryoNet',
+    ],
+    tags: 'Java 21 · JavaFX · Maven · PostgreSQL · MongoDB · JDBC · KryoNet · Gson · Git/GitHub',
+    links: [
+      { label: 'VIEW ON GITHUB (PRIVATE, ACCESS ON REQUEST)', href: 'https://github.com/acenriquealonso/Kniffel_Project' },
+    ],
+  },
+  {
+    title: 'Atlantic Airlines: Airline Database',
+    meta: 'Team project · PostgreSQL + MongoDB + Next.js · Oct 2025–May 2026',
+    kind: 'Team of 2',
+    hook: 'A whole airline behind one interface: a normalised relational model, migrated to MongoDB and served by a Next.js frontend.',
+    body: 'With Javier Guisande, I designed and built the database of a fictional European airline. First a PostgreSQL model with 11 tables and 8 ENUM types covering fleet, routes, flights, tickets, customers and crew (JOINED inheritance for flight staff, generated columns, functions, procedures and triggers). Then an equivalent MongoDB database with 9 collections and 33,860 documents, embedding what is read together and referencing the catalogues, with JSON Schema validation and geospatial indexes. A Next.js frontend reads from the document database.',
+    tags: 'PostgreSQL · PL/pgSQL · MongoDB · JSON Schema · Next.js · GeoJSON',
+    links: [
+      { label: 'VIEW REPOSITORY', href: 'https://github.com/Jgm527/atlantic-airlines' },
+      { label: 'VIEW DOCUMENTATION (PDF)', href: '/projects/atlantic-airlines.pdf' },
+    ],
+  },
+  {
+    title: 'Camelia Challenge: Impac-thon 2026',
+    meta: 'Hackathon · 2nd place · 36 hours',
+    kind: 'Team “Teis”',
+    hook: '36 hours, one challenge, one team, and a podium finish.',
+    body: 'With my team “Teis”, I took part in the Impac-thon organised by GDG Santiago de Compostela at the USC. I contributed to the problem analysis and to the creation and design of the presentation. We won second place in our category.',
+    tags: 'React 19 · Vite · Tailwind · Firebase · CESGA HPC',
+    links: [
+      { label: 'VIEW PROJECT', href: 'https://impacthon-4c3bc.firebaseapp.com/' },
+      { label: 'VIEW REPOSITORY', href: 'https://github.com/Varo-27/Impacthon_investigacion' },
+    ],
+  },
+];
+
+const experience = [
+  {
+    role: 'Erasmus+ Internship',
+    org: 'Istituto Benelli, Pesaro (Italy)',
+    meta: 'April–June 2025',
+    hook: 'Two months, one new country, one new language, and a lot learned.',
+    points: [
+      'Maintained electronic infrastructure',
+      'Attended classes on robotics, cybersecurity, virtual reality, Python and Italian',
+      'Estimated the cost of installing a device',
+      'Gave executive support in a non-native language (Italian)',
+    ],
+    learned:
+      'To adapt fast, to communicate beyond language barriers, and to feel at home in an unfamiliar place.',
+  },
+];
+
+const education = [
+  { title: 'Advanced VET in Web Application Development', meta: 'IES Teis · Vigo · 2025–present' },
+  { title: 'Intermediate VET in Microcomputer Systems and Networks', meta: 'IES Teis · Vigo · 2023–2025' },
+  { title: 'Baccalaureate (first year)', meta: 'IES Alexandre Bóveda · Vigo' },
+];
+
+const events = [
+  { title: '2nd place, Camelia Challenge', meta: 'Impac-thon 2026 · GDG Santiago & USC' },
+  { title: 'DevFest Santiago de Compostela 2026', meta: 'Talks on AI, web development, Google Cloud and UX/UI' },
+];
+
+const languages = [
+  { name: 'Spanish / Galician', level: 'native' },
+  { name: 'English', level: 'B2 listening, reading · B1 speaking, writing' },
+  { name: 'Italian', level: 'B1 listening, reading · A2 speaking, writing' },
+  { name: 'Portuguese', level: 'B2 reading' },
+  { name: 'French / German', level: 'A2' },
+];
+
+const beyond = [
+  {
+    title: 'Photography',
+    text: "I take and edit photos, and it has trained my patience, composition and eye for detail. It's the same habit I use when reviewing an interface.",
+  },
+  {
+    title: 'Strategy and puzzle games',
+    text: "Learning the rules, planning, failing, retrying. It's basically debugging with better music.",
+  },
+];
+
+const whyMe = [
+  ['I\u2019ve done it before.', 'I know what living and working abroad takes, and I know how to adapt quickly.'],
+  ['I learn fast.', 'Self-taught habits, plus a full-stack toolbox that grows every semester.'],
+  ['I\u2019m easy to work with.', 'Approachable, positive and communicative from day one.'],
+  ['I finish what I start.', 'Solo projects, team projects and a hackathon podium.'],
+  ['I want real projects.', 'I\u2019m not looking for a placement to tick a box, I want to contribute and learn.'],
+];
+
+const arcLinks = [
+  { num: '01', label: 'ABOUT', href: '#about' },
+  { num: '02', label: 'PROJECTS', href: '#projects' },
+  { num: '03', label: 'EXPERIENCE', href: '#experience' },
+  { num: '04', label: 'CONTACT', href: '#contact' },
+];
+---
+
+<Layout>
+  <div class="boot" id="boot" role="button" tabindex="0" aria-label="Enter portfolio">
+    <div class="boot-inner">
+      <p class="boot-mark">ENRIQUE <em>CABALLERO</em></p>
+      <p class="boot-sub">Portfolio interface // v2.0</p>
+      <p class="boot-line"><strong>GEKKOUKAN.NET</strong> // SYSTEM BOOT <span class="ok">[ OK ]</span></p>
+      <p class="boot-line">&gt; SYNCING DARK HOUR CLOCK <span class="ok">[ 00:00 ]</span></p>
+      <p class="boot-line">&gt; MOUNTING PORTFOLIO DATA <span class="ok">[ OK ]</span></p>
+      <p class="boot-line">&gt; LOADING PERSONA INTERFACE <span class="ok">[ OK ]</span></p>
+      <p class="boot-line">WELCOME BACK, ENRIQUE.</p>
+      <div class="boot-bar"><div class="boot-fill"></div></div>
+      <p class="boot-prompt">▶ CLICK OR PRESS ANY KEY</p>
+    </div>
+  </div>
+
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="hud-top">
+    <div class="hud-audio">
+      <button class="hud-sound" id="soundToggle" type="button" aria-pressed="true">
+        <span class="ico-on"><Icon name="sound-on" size={14} /></span>
+        <span class="ico-off"><Icon name="sound-off" size={14} /></span>
+        <span class="hud-sound-label">SOUND ON</span>
+      </button>
+      <span class="audio-hint" id="audioHint">CLICK TO ENABLE AUDIO</span>
+    </div>
+    <a class="hud-brand" href="#top">ENRIQUE CABALLERO <span>// VIGO, ES</span></a>
+  </header>
+
+  <header class="hero" id="top">
+    <div class="hero-meta" data-reveal>
+      <span class="meta-item">// PORTFOLIO_2026</span>
+      <span class="meta-item"><strong>VIGO, GALICIA</strong> · ES</span>
+      <span class="meta-item is-open"><span class="meta-dot"></span>OPEN TO ERASMUS+ PLACEMENTS</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-main">
+        <h1 class="hero-title" data-reveal>
+          <span class="line line-1">ENRIQUE</span>
+          <span class="line line-2">CABALLERO</span>
+        </h1>
+
+        <p class="hero-role" data-reveal>WEB APPLICATION DEVELOPER // TECH-MINDED, PEOPLE-DRIVEN</p>
+        <p class="hero-headline" data-reveal>I BUILD SOFTWARE WITH PEOPLE IN MIND, NOT JUST MACHINES.</p>
+        <p class="hero-sub" data-reveal>
+          Advanced VET student in Web Application Development, ready to bring energy, curiosity and
+          good vibes to an Erasmus+ placement team.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-primary" href="#projects" data-wipe>SEE MY PROJECTS</a>
+          <a class="btn btn-ghost" href="/cv.pdf" download>DOWNLOAD CV</a>
+        </div>
+
+        <span class="hero-scroll"><Icon name="arrow-down" size={14} /> SCROLL TO EXPLORE</span>
+      </div>
+
+      <nav class="arc-stage" aria-label="Main navigation" data-reveal>
+        <p class="arc-cap label">// MAIN MENU</p>
+        <div class="arc">
+          <svg class="arc-rail" viewBox="0 0 420 700" preserveAspectRatio="none" aria-hidden="true">
+            <path class="arc-track-glow" d="M 110 40 Q 330 350 110 660" />
+            <path class="arc-track" d="M 110 40 Q 330 350 110 660" />
+            <circle class="arc-marker" cx="110" cy="40" r="6" />
+          </svg>
+          {arcLinks.map((link) => (
+            <a class="arc-item" href={link.href} data-wipe>
+              <span class="arc-node" aria-hidden="true" />
+              <span class="arc-label">{link.label}</span>
+              <span class="arc-num">{link.num}</span>
+            </a>
+          ))}
+        </div>
+        <p class="arc-hint micro">↑↓ SELECT · ENTER OPEN</p>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[0, 1].map(() => (
+        <span>
+          MEMENTO MORI <i>//</i> DARK HOUR 00:00 <i>//</i> OPEN TO ERASMUS+ PLACEMENTS <i>//</i> VIGO, GALICIA <i>//</i> DATABASES · BACKEND · CYBERSECURITY <i>//</i>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <main>
+    <section id="about" class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 01</span>
+        <h2>ABOUT</h2>
+      </div>
+      <h3 class="statement" data-reveal>CODE IS MY CRAFT, <em>COLLABORATION</em> IS MY SUPERPOWER.</h3>
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p>
+            Hi, I'm <strong>Enrique</strong>! I'm a web development student from Vigo (Galicia, Spain)
+            with a background in microcomputer systems and networks. I work with Java, JavaScript,
+            Spring Boot and PostgreSQL, but what I enjoy most is what happens around the code:
+            talking to people, understanding what they really need, and turning ideas into things
+            that work.
+          </p>
+          <p>
+            I've already lived and worked abroad. In 2025 I did an <strong>Erasmus+ internship in
+            Pesaro, Italy</strong>, where I supported a team in a language that wasn't my own. It
+            taught me that you don't need to be perfect at a language to connect with people, you
+            just need to show up, listen and be willing to learn.
+          </p>
+          <p>
+            Now I'm looking for my next step: a placement where I can learn from real projects,
+            contribute from day one and grow alongside a great team.
+          </p>
+        </div>
+        <aside data-reveal>
+          <div class="panel">
+            <p class="panel-title">STATUS</p>
+            <dl class="stat-list">
+              <div class="stat-row"><dt>NAME</dt><dd>Enrique Caballero</dd></div>
+              <div class="stat-row"><dt>BASE</dt><dd>Vigo, Galicia</dd></div>
+              <div class="stat-row"><dt>FIELD</dt><dd>DAW · IES Teis</dd></div>
+              <div class="stat-row"><dt>FOCUS</dt><dd>Databases · Backend · Security</dd></div>
+              <div class="stat-row"><dt>STATUS</dt><dd>Open to placements</dd></div>
+            </dl>
+          </div>
+          <blockquote class="quote">
+            You don't need to be perfect at a language to connect with people.
+          </blockquote>
+        </aside>
+      </div>
+    </section>
+
+    <section id="traits" class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 02</span>
+        <h2>WHAT I BRING</h2>
+      </div>
+      <div class="traits">
+        {bring.map((item, i) => (
+          <article class="trait" data-reveal style={`--d:${(i % 2) * 80}ms`}>
+            <span class="trait-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="skills" class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 03</span>
+        <h2>SKILLS</h2>
+      </div>
+      <div class="skills-grid">
+        <div data-reveal>
+          <p class="group-title">TECH TOOLBOX</p>
+          <dl>
+            {tech.map(([label, value]) => (
+              <div class="skill-row">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div data-reveal>
+          <p class="group-title">PEOPLE TOOLBOX</p>
+          <div class="chips">
+            {people.map((item) => <span class="chip">{item}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 04</span>
+        <h2>PROJECTS</h2>
+      </div>
+      {projects.map((project, i) => (
+        <article class="record" data-reveal>
+          <div class="record-head">
+            <span class="record-index">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p class="record-tagline">{project.meta}</p>
+              <h3 class="record-title">{project.title}</h3>
+            </div>
+            <span class="record-kind">{project.kind}</span>
+          </div>
+          <p class="record-hook">{project.hook}</p>
+          <div class="record-body">
+            <div class="record-desc">
+              <p>{project.body}</p>
+              {project.did && (
+                <>
+                  <p class="did-cap">CONTRIBUTIONS</p>
+                  <ul class="did">
+                    {project.did.map((item) => <li>{item}</li>)}
+                  </ul>
+                </>
+              )}
+            </div>
+            <aside class="data-panel">
+              <dl>
+                <div class="data-row"><dt>TYPE</dt><dd>{project.kind}</dd></div>
+                <div class="data-row"><dt>STACK</dt><dd>{project.tags}</dd></div>
+              </dl>
+              <div class="record-links">
+                {project.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noreferrer">
+                    {link.label} <Icon name="arrow-up-right" size={13} />
+                  </a>
+                ))}
+              </div>
+            </aside>
+          </div>
+        </article>
+      ))}
+      <div class="quest-note" data-reveal>
+        <span class="label">QUEST IN PROGRESS</span>
+        <span>
+          <strong>TFG – Chemical-lab reagent platform</strong> · a multi-tenant web platform for
+          managing chemical reagents safely in teaching laboratories (Spring Boot, Vue, MongoDB,
+          AWS). Currently in design.
+        </span>
+      </div>
+    </section>
+
+    <section id="experience" class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 05</span>
+        <h2>EXPERIENCE</h2>
+      </div>
+      <div class="timeline">
+        {experience.map((xp) => (
+          <div class="xp" data-reveal>
+            <p class="xp-date">{xp.meta}</p>
+            <h3>{xp.role}</h3>
+            <p class="xp-org">{xp.org}</p>
+            {xp.hook && <p class="xp-hook">{xp.hook}</p>}
+            <ul>
+              {xp.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <p class="learned"><b>WHAT IT TAUGHT ME</b>{xp.learned}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 06</span>
+        <h2>CALENDAR</h2>
+      </div>
+      <div class="duo">
+        <div id="education" data-reveal>
+          <h3 class="sub-head">EDUCATION</h3>
+          {education.map((item) => (
+            <div class="cal-item">
+              <span class="cal-date">{item.meta}</span>
+              <span class="cal-title">{item.title}</span>
+            </div>
+          ))}
+        </div>
+        <div id="events" data-reveal>
+          <h3 class="sub-head">EVENTS &amp; ACHIEVEMENTS</h3>
+          {events.map((item) => (
+            <div class="cal-item">
+              <span class="cal-date">{item.meta}</span>
+              <span class="cal-title">{item.title}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 07</span>
+        <h2>STATUS</h2>
+      </div>
+      <div class="duo">
+        <div id="languages" data-reveal>
+          <h3 class="sub-head">LANGUAGES</h3>
+          {languages.map((lang) => (
+            <div class="lang-row">
+              <span class="lang-name">{lang.name}</span>
+              <span class="lang-level">{lang.level}</span>
+            </div>
+          ))}
+        </div>
+        <div id="beyond" data-reveal>
+          <h3 class="sub-head">BEYOND THE CODE</h3>
+          {beyond.map((item) => (
+            <div class="beyond-item">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="page">
+      <div class="page-head" data-reveal>
+        <span class="idx">// 08</span>
+        <h2>WHY ME</h2>
+      </div>
+      <h3 class="statement" data-reveal>WHY ME FOR AN ERASMUS+ PLACEMENT?</h3>
+      <div class="why-list" data-reveal>
+        {whyMe.map(([lead, rest], i) => (
+          <div class="why-item">
+            <span class="why-num">{String(i + 1).padStart(2, '0')}</span>
+            <p><strong>{lead}</strong> {rest}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <div class="band">
+    <section id="contact" class="contact">
+      <p class="label">// 09 CONTACT</p>
+      <h2>LET'S BUILD SOMETHING GOOD TOGETHER.</h2>
+      <p>Whether you have a project, a placement or just a question, I'd love to hear from you.</p>
+      <a class="mail" href="mailto:ac.enriquealonso@gmail.com">ac.enriquealonso@gmail.com</a>
+      <dl class="contact-rows">
+        <div class="contact-row">
+          <dt>LOCATION</dt>
+          <dd>Vigo, Spain · Open to Erasmus+ placements</dd>
+        </div>
+        <div class="contact-row">
+          <dt>GITHUB</dt>
+          <dd><a href="https://github.com/acenriquealonso" target="_blank" rel="noreferrer">github.com/acenriquealonso</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>LINKEDIN</dt>
+          <dd><a href="https://www.linkedin.com/in/enrique-caballero-alonso-19a6a5456/" target="_blank" rel="noreferrer">linkedin.com/in/enrique-caballero-alonso-19a6a5456</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>CV</dt>
+          <dd><a href="/cv.pdf" download>Download CV (PDF)</a></dd>
+        </div>
+      </dl>
+      <footer class="footer">
+        <span>© 2026 ÁNGEL ENRIQUE CABALLERO ALONSO · VIGO, GALICIA</span>
+        <span>00:00 // DARK HOUR</span>
+      </footer>
+    </section>
+  </div>
+
+  <div class="hud-bottom" aria-hidden="true">
+    <span class="hud-hints">
+      <span><b>↑↓</b> NAVIGATE</span>
+      <span><b>ENTER</b> SELECT</span>
+      <span><b>ESC</b> CLOSE</span>
+    </span>
+  </div>
+
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- boot sequence ---------- */
+    const boot = document.getElementById('boot');
+    const closeBoot = () => {
+      if (!boot || boot.classList.contains('is-out')) return;
+      document.documentElement.classList.add('booted');
+      try {
+        sessionStorage.setItem('p3r-booted', '1');
+      } catch (e) {}
+      boot.classList.add('is-out');
+      document.body.style.overflow = '';
+    };
+    if (boot && !document.documentElement.classList.contains('booted')) {
+      document.body.style.overflow = 'hidden';
+      boot.addEventListener('click', closeBoot);
+      boot.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') closeBoot();
+      });
+      window.addEventListener('keydown', closeBoot, { once: true });
+    }
+
+    /* ---------- sound (original synth cues, no assets) ---------- */
+    const soundBtn = document.getElementById('soundToggle');
+    const soundLabel = soundBtn?.querySelector('.hud-sound-label');
+    let soundOn = true;
+    try {
+      soundOn = localStorage.getItem('p3r-sound') !== 'off';
+    } catch (e) {}
+    let audioCtx;
+    let audioReady = false;
+    const audioHint = document.getElementById('audioHint');
+    const ensureCtx = () => {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    };
+    const syncAudioHint = () => {
+      if (!audioHint) return;
+      audioHint.classList.toggle('is-off', !soundOn || audioReady);
+    };
+    // browsers only allow audio after a real gesture: unlock on the first one
+    const unlock = () => {
+      const ctx = ensureCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(() => {
+          audioReady = ctx.state === 'running';
+          syncAudioHint();
+        });
+      } else {
+        audioReady = true;
+        syncAudioHint();
+      }
+    };
+    document.addEventListener('pointerdown', unlock, { once: true, capture: true });
+    document.addEventListener('keydown', unlock, { once: true, capture: true });
+
+    const tone = (freq, dur, type, gain, when = 0, slideTo) => {
+      const ctx = ensureCtx();
+      const t0 = ctx.currentTime + when;
+      const osc = ctx.createOscillator();
+      const amp = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.006);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(amp).connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    };
+
+    const whoosh = (dur, gain) => {
+      const ctx = ensureCtx();
+      const t0 = ctx.currentTime;
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 1.2;
+      filter.frequency.setValueAtTime(350, t0);
+      filter.frequency.exponentialRampToValueAtTime(2600, t0 + dur);
+      const amp = ctx.createGain();
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.05);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(filter).connect(amp).connect(ctx.destination);
+      src.start(t0);
+    };
+
+    let lastHover = 0;
+    const sound = (kind) => {
+      if (!soundOn) return;
+      const now = performance.now();
+      if (kind === 'hover') {
+        if (now - lastHover < 60) return;
+        lastHover = now;
+        tone(1560, 0.035, 'sine', 0.012, 0, 1240);
+      } else if (kind === 'click') {
+        tone(880, 0.045, 'square', 0.014, 0, 540);
+      } else if (kind === 'select') {
+        tone(660, 0.06, 'triangle', 0.02);
+        tone(990, 0.08, 'triangle', 0.018, 0.055);
+      } else if (kind === 'confirm') {
+        tone(523, 0.07, 'triangle', 0.022);
+        tone(784, 0.09, 'triangle', 0.02, 0.06);
+      } else if (kind === 'back') {
+        tone(392, 0.07, 'triangle', 0.02);
+        tone(196, 0.09, 'triangle', 0.02, 0.06);
+      } else if (kind === 'wipe') {
+        whoosh(0.38, 0.05);
+        tone(110, 0.3, 'sine', 0.018, 0, 60);
+      }
+    };
+    const syncSound = () => {
+      if (!soundBtn) return;
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      if (soundLabel) soundLabel.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF';
+      syncAudioHint();
+    };
+    syncSound();
+    soundBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      try {
+        localStorage.setItem('p3r-sound', soundOn ? 'on' : 'off');
+      } catch (e) {}
+      syncSound();
+      if (soundOn) {
+        unlock();
+        sound('confirm');
+      }
+    });
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target.closest('a, button');
+      if (el && !el.contains(e.relatedTarget)) sound('hover');
+    });
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a, button');
+      if (!el || el === soundBtn || el.matches('[data-wipe]')) return;
+      sound('click');
+    });
+
+    /* ---------- arc menu ---------- */
+    const arcItems = [...document.querySelectorAll('.arc-item')];
+    const arcMarker = document.querySelector('.arc-marker');
+    const arcStage = document.querySelector('.arc');
+    let arcActive = -1;
+    const arcPoint = (i) => {
+      const n = arcItems.length;
+      const t = n > 1 ? i / (n - 1) : 0.5;
+      const mt = 1 - t;
+      return {
+        x: mt * mt * 110 + 2 * mt * t * 330 + t * t * 110,
+        y: mt * mt * 40 + 2 * mt * t * 350 + t * t * 660,
+      };
+    };
+    const placeArc = () => {
+      if (!arcItems.length) return;
+      const compact = window.matchMedia('(max-width: 999px)').matches;
+      arcItems.forEach((item, i) => {
+        if (compact) {
+          item.style.left = '';
+          item.style.top = '';
+          return;
+        }
+        const { x, y } = arcPoint(i);
+        item.style.left = `${(x / 420) * 100}%`;
+        item.style.top = `${(y / 700) * 100}%`;
+      });
+      if (arcMarker && !compact) {
+        if (arcActive >= 0) {
+          const { x, y } = arcPoint(arcActive);
+          arcMarker.setAttribute('cx', x);
+          arcMarker.setAttribute('cy', y);
+          arcMarker.style.opacity = '1';
+        } else {
+          arcMarker.style.opacity = '0';
+        }
+      }
+    };
+    const setArcActive = (i) => {
+      arcActive = i;
+      arcItems.forEach((item, k) => item.classList.toggle('is-active', k === i));
+      placeArc();
+    };
+    const clearArcActive = () => {
+      arcActive = -1;
+      arcItems.forEach((item) => item.classList.remove('is-active'));
+      placeArc();
+    };
+    arcItems.forEach((item, i) => {
+      item.addEventListener('mouseenter', () => setArcActive(i));
+      item.addEventListener('focus', () => setArcActive(i));
+      item.addEventListener('mouseleave', () => {
+        if (document.activeElement === item) return;
+        clearArcActive();
+      });
+    });
+    arcStage?.addEventListener('mouseleave', () => {
+      if (arcItems.includes(document.activeElement)) return;
+      clearArcActive();
+    });
+    arcStage?.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      const from = arcActive >= 0 ? arcActive : step > 0 ? -1 : 0;
+      arcItems[(from + step + arcItems.length) % arcItems.length].focus();
+    });
+    placeArc();
+    window.addEventListener('resize', placeArc);
+
+    /* ---------- diagonal wipe ---------- */
+    const wipe = document.getElementById('wipe');
+    document.querySelectorAll('[data-wipe]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href');
+        const target = id && id.startsWith('#') ? document.querySelector(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        if (reduceMotion || !wipe) {
+          sound('select');
+          target.scrollIntoView();
+          return;
+        }
+        sound('wipe');
+        const root = document.documentElement;
+        root.style.scrollBehavior = 'auto';
+        wipe.classList.remove('out');
+        wipe.classList.add('in');
+        window.setTimeout(() => {
+          target.scrollIntoView();
+          wipe.classList.remove('in');
+          wipe.classList.add('out');
+          root.style.scrollBehavior = '';
+        }, 460);
+        window.setTimeout(() => wipe.classList.remove('out'), 1000);
+      });
+    });
+
+    /* ---------- progress ---------- */
+    const progress = document.querySelector('.progress');
+    const updateProgress = () => {
+      if (!progress) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    /* ---------- reveal on scroll ---------- */
+    const reveals = document.querySelectorAll('[data-reveal]');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0 }
+      );
+      reveals.forEach((el) => io.observe(el));
+    }
+  </script>
+</Layout>
