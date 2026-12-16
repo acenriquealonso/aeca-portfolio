@@ -197,9 +197,8 @@ const arcLinks = [
       <p class="boot-line"><strong>GEKKOUKAN.NET</strong> // SYSTEM BOOT <span class="ok">[ OK ]</span></p>
       <p class="boot-line">&gt; MOUNTING PORTFOLIO DATA <span class="ok">[ OK ]</span></p>
       <p class="boot-line">&gt; LOADING PERSONA INTERFACE <span class="ok">[ OK ]</span></p>
-      <p class="boot-line">WELCOME BACK, ENRIQUE.</p>
       <div class="boot-bar"><div class="boot-fill"></div></div>
-      <p class="boot-prompt">▶ CLICK OR PRESS ANY KEY</p>
+      <p class="boot-prompt">▶ ENTERING PORTFOLIO <span class="boot-skip">// CLICK TO SKIP</span></p>
     </div>
   </div>
 
@@ -529,6 +528,7 @@ const arcLinks = [
       </dl>
       <footer class="footer">
         <span>© 2026 ÁNGEL ENRIQUE CABALLERO ALONSO · VIGO, GALICIA</span>
+        <a class="to-top" href="#top">BACK TO TOP <Icon name="arrow-up" size={13} /></a>
       </footer>
     </section>
   </div>
@@ -546,22 +546,58 @@ const arcLinks = [
 
     /* ---------- boot sequence ---------- */
     const boot = document.getElementById('boot');
-    const closeBoot = () => {
-      if (!boot || boot.classList.contains('is-out')) return;
+    const bootWipe = document.getElementById('wipe');
+    let bootDone = false;
+    let bootLeaving = false;
+    let bootTimer = 0;
+
+    const finishBoot = () => {
+      if (bootDone) return;
+      bootDone = true;
       document.documentElement.classList.add('booted');
       try {
         sessionStorage.setItem('p3r-booted', '1');
       } catch (e) {}
-      boot.classList.add('is-out');
+      boot?.classList.add('is-out');
       document.body.style.overflow = '';
     };
+
+    const enterPortfolio = () => {
+      if (!boot || bootDone || bootLeaving) return;
+      bootLeaving = true;
+      window.clearTimeout(bootTimer);
+
+      // no motion (or no wipe element): hand over to the portfolio directly
+      if (reduceMotion || !bootWipe) {
+        finishBoot();
+        return;
+      }
+
+      if (audioReady) sound('wipe');
+      boot.classList.add('is-leaving');
+      bootWipe.classList.remove('out');
+      bootWipe.classList.add('in');
+
+      // once the diagonal panel covers the screen, drop the boot and sweep out
+      window.setTimeout(() => {
+        finishBoot();
+        bootWipe.classList.remove('in');
+        bootWipe.classList.add('out');
+      }, 560);
+
+      window.setTimeout(() => bootWipe.classList.remove('out'), 1200);
+    };
+
     if (boot && !document.documentElement.classList.contains('booted')) {
       document.body.style.overflow = 'hidden';
-      boot.addEventListener('click', closeBoot);
+      // click / key still works, but only to skip the intro early
+      boot.addEventListener('click', enterPortfolio);
       boot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') closeBoot();
+        if (e.key === 'Enter' || e.key === ' ') enterPortfolio();
       });
-      window.addEventListener('keydown', closeBoot, { once: true });
+      window.addEventListener('keydown', enterPortfolio, { once: true });
+      // open by itself once the boot lines and the loading bar have played
+      bootTimer = window.setTimeout(enterPortfolio, reduceMotion ? 900 : 3200);
     }
 
     /* ---------- sound (original synth cues, no assets) ---------- */

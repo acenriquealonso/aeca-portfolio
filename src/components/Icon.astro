@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'arrow-up-right' | 'arrow-down' | 'download' | 'sound-on' | 'sound-off';
+  name: 'arrow-up-right' | 'arrow-up' | 'arrow-down' | 'download' | 'sound-on' | 'sound-off';
   size?: number;
 }
 
@@ -8,6 +8,7 @@ const { name, size = 16 } = Astro.props;
 
 const paths = {
   'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  'arrow-up': '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
   'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
   download:
     '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',

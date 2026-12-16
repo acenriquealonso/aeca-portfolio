@@ -490,6 +490,76 @@ const {
     }
   }
 
+  .boot-skip {
+    color: var(--mist);
+    letter-spacing: 0.18em;
+  }
+
+  /* --- boot exit: glitch out while the diagonal wipe takes over --- */
+
+  .boot.is-leaving {
+    cursor: default;
+  }
+
+  .boot.is-leaving .boot-inner {
+    animation: bootLeave 560ms var(--ease-sharp) forwards;
+  }
+
+  .boot.is-leaving::before {
+    content: '';
+    position: absolute;
+    inset: -20% 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(55, 217, 242, 0.16) 46%,
+      rgba(241, 245, 250, 0.1) 51%,
+      rgba(55, 217, 242, 0.16) 56%,
+      transparent 100%
+    );
+    transform: translateY(-120%);
+    animation: bootScan 560ms var(--ease-sharp) forwards;
+  }
+
+  @keyframes bootScan {
+    to {
+      transform: translateY(120%);
+    }
+  }
+
+  @keyframes bootLeave {
+    0% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    12% {
+      transform: translateX(-8px) skewX(-2deg);
+      filter: hue-rotate(35deg) brightness(1.6);
+    }
+    20% {
+      transform: translateX(7px) skewX(1.5deg);
+    }
+    28% {
+      transform: translateX(-4px);
+      filter: none;
+    }
+    36% {
+      transform: translateX(2px);
+    }
+    55% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.12) translateY(-14px);
+      filter: blur(6px) brightness(1.9);
+    }
+  }
+
   /* ---------- diagonal wipe ---------- */
 
   .wipe {
@@ -639,6 +709,22 @@ const {
     color: transparent;
     -webkit-text-stroke: 1.5px var(--cyan);
     text-shadow: 8px 8px 0 rgba(240, 25, 91, 0.35);
+  }
+
+  /* hero entrance, played as the boot hands over to the portfolio */
+  .booted .hero-title .line-2 {
+    animation: heroLine 640ms var(--ease) 180ms both;
+  }
+
+  @keyframes heroLine {
+    from {
+      opacity: 0;
+      transform: translateY(30px) skewY(2deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .hero-title:hover .line-1 {
@@ -1794,6 +1880,32 @@ const {
     color: #4a6076;
   }
 
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4a6076;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+
+  .to-top svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    transition: transform var(--t-fast) var(--ease);
+  }
+
+  .to-top:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .to-top:hover svg {
+    transform: translateY(-3px);
+  }
+
   /* ---------- reveal ---------- */
 
   .js [data-reveal] {
@@ -1875,6 +1987,9 @@ const {
     .boot-prompt,
     .boot-fill,
     .boot-line,
+    .boot.is-leaving .boot-inner,
+    .boot.is-leaving::before,
+    .booted .hero-title .line-2,
     .hero-title:hover .line-1 {
       animation: none;
     }
