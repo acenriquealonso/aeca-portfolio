@@ -915,46 +915,6 @@ const {
     stroke: currentColor;
   }
 
-  /* ---------- ticker ---------- */
-
-  .ticker {
-    border-block: 1px solid var(--line);
-    overflow: hidden;
-    padding: 10px 0;
-    background: rgba(9, 38, 75, 0.25);
-  }
-
-  .ticker-track {
-    display: flex;
-    width: max-content;
-    animation: ticker 36s linear infinite;
-  }
-
-  .ticker:hover .ticker-track {
-    animation-play-state: paused;
-  }
-
-  .ticker span {
-    font-family: var(--font-ui);
-    font-size: 13px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--mist);
-    white-space: nowrap;
-  }
-
-  .ticker i {
-    font-style: normal;
-    color: var(--pink);
-    padding: 0 18px;
-  }
-
-  @keyframes ticker {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
   /* ---------- page sections ---------- */
 
   .page {
@@ -1910,8 +1870,7 @@ const {
       scroll-behavior: auto;
     }
 
-    .ticker-track,
-    .meta-dot,
+.meta-dot,
     .hero-scroll,
     .boot-prompt,
     .boot-fill,
